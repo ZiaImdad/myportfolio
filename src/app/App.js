@@ -1,41 +1,37 @@
 import React, { useEffect } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import {
-  BrowserRouter as Router,
-  useLocation,
-} from "react-router-dom";
-import withRouter from "../hooks/withRouter";
+import { BrowserRouter as Router, useLocation } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import AppRoutes from "./routes";
-import Headermain from "../header";
-import AnimatedCursor  from "../hooks/AnimatedCursor";
-import "./App.css";
 
-function _ScrollToTop(props) {
-  const { pathname } = useLocation();
+// Scroll to the top on page change, or to #section when the link has a hash.
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const t = setTimeout(() => {
+        const el = document.getElementById(hash.slice(1));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return () => clearTimeout(t);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
-  return props.children;
+    return undefined;
+  }, [pathname, hash]);
+  return null;
 }
-const ScrollToTop = withRouter(_ScrollToTop);
 
 export default function App() {
   return (
-    <Router basename={process.env.PUBLIC_URL}>
-      <div className="cursor__dot">
-        <AnimatedCursor
-          innerSize={15}
-          outerSize={15}
-          color="255, 255 ,255"
-          outerAlpha={0.4}
-          innerScale={0.7}
-          outerScale={5}
-        />
-      </div>
-      <ScrollToTop>
-        <Headermain />
+    <HelmetProvider>
+      <Router basename={process.env.PUBLIC_URL}>
+        <ScrollManager />
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Header />
         <AppRoutes />
-      </ScrollToTop>
-    </Router>
+        <Footer />
+      </Router>
+    </HelmetProvider>
   );
 }
