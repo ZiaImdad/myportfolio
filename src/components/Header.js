@@ -32,6 +32,7 @@ export default function Header() {
   }, [open]);
 
   return (
+    <>
     <header className={`header ${scrolled ? "header--solid" : ""} ${open ? "header--open" : ""}`}>
       <div className="container header__bar">
         <Link to="/" className="header__brand" aria-label={`${company.name} home`}>
@@ -62,8 +63,16 @@ export default function Header() {
           <span />
         </button>
       </div>
+    </header>
 
-      <div id="mobile-menu" className="mobile-menu" hidden={!open}>
+      {/* Drawer lives outside <header>: the header's backdrop-filter would otherwise
+          become its containing block and squash it to the header's height. */}
+      <div
+        id="mobile-menu"
+        className={`mobile-menu ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+        onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+      >
         <nav className="container mobile-menu__nav" aria-label="Mobile">
           {links.map((l, i) => (
             <NavLink
@@ -71,16 +80,23 @@ export default function Header() {
               to={l.to}
               className="mobile-menu__link"
               style={{ "--i": i }}
+              onClick={() => setOpen(false)}
             >
               <span className="mobile-menu__num">0{i + 1}</span>
               {l.label}
             </NavLink>
           ))}
+          <Link to="/contact" className="btn btn--primary mobile-menu__cta" onClick={() => setOpen(false)}>
+            Start a project
+          </Link>
           <a className="mobile-menu__mail" href={`mailto:${company.email}`}>
             {company.email}
           </a>
+          <a className="mobile-menu__mail" href={`tel:${company.phone.replace(/\s/g, "")}`}>
+            {company.phone}
+          </a>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

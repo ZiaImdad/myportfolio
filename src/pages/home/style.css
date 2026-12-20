@@ -142,6 +142,10 @@
 .hero__meta strong { font-family: var(--font-display); font-weight: 600; color: var(--white); }
 .hero__meta span { color: var(--muted-d); }
 
+@media (max-width: 420px) {
+  /* keeps the longest rotating word ("web applications") on screen down to 320px */
+  .hero__title { font-size: 9.6vw; }
+}
 @media (max-width: 900px) {
   .hero__inner { grid-template-columns: 1fr; }
   .hero__visual {
@@ -258,8 +262,9 @@
   transform: rotate(45deg);
 }
 @media (max-width: 760px) {
-  .svc-row__link { grid-template-columns: 40px minmax(0, 1fr) 44px; padding: 26px 4px; }
-  .svc-row__text { grid-column: 2 / 3; grid-row: 2; }
+  .svc-row__link { grid-template-columns: 32px minmax(0, 1fr) 40px; gap: 8px 14px; padding: 24px 4px; }
+  .svc-row__num { align-self: start; padding-top: 8px; }
+  .svc-row__text { grid-column: 2 / -1; grid-row: 2; font-size: 15px; }
   .svc-row__icon { grid-column: 3; grid-row: 1; width: 40px; height: 40px; }
 }
 
@@ -322,13 +327,26 @@
 }
 .case__tags span + span { color: var(--muted); background: var(--paper); }
 .case__title {
-  display: flex; align-items: center; gap: 8px;
   font-size: 24px;
   color: var(--navy);
+  text-wrap: balance;
 }
-.case__title svg { flex: none; color: var(--blue); transition: transform 0.4s var(--ease); }
+.case__title svg {
+  display: inline-block;
+  vertical-align: -0.1em;
+  margin-left: 4px;
+  color: var(--blue);
+  transition: transform 0.4s var(--ease);
+}
 .case__link:hover .case__title svg { transform: translate(3px, -3px); }
 .case__text { margin-top: 12px; color: var(--muted); font-size: 16px; }
+@media (max-width: 560px) {
+  .case__body,
+  .work-feature .case--0 .case__body { padding: 22px 20px 26px; }
+  .case__title,
+  .work-feature .case--0 .case__title { font-size: 21px; }
+  .case__text { font-size: 15px; }
+}
 
 /* ----- AI band ----- */
 .ai {
